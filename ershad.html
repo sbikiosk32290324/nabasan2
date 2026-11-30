@@ -1045,17 +1045,12 @@ function calculateFD() {
 <thead class="table-success">
 <tr>
 
-<tr>
-
-<th class="top"> NOTE</th>
-<th class="top">Quantity</th>
-<th class="top">TOTAL AMOUNT </th>
-<th class="top">DATE </th>
-<th class="top"> WITHDRAWAL</th>
-<th class="top"> DEPOSIT</th>
-<th class="top">DATE </th>
-<th class="top"> WITHDRAWAL</th>
-<th class="top"> DEPOSIT</th>
+<th class="top2">DATE </th>
+<th class="top2"> WITHDRAWAL</th>
+<th class="top2"> DEPOSIT</th>
+<th class="top2">DATE </th>
+<th class="top3"> WITHDRAWAL</th>
+<th class="top3"> DEPOSIT</th>
 
 
 
@@ -1064,15 +1059,15 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th ><input  type="number"id="note1" name="note" class="note"  readonly value="500"></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation" id="Quantity1" name="n500" /></th>
-<th><input type="number" onchange="multiply(this)" id="total1" class="total" name="amt500" value="0" readonly></th>
+<th ><input type="hidden"id="note1" name="note" class="note"  readonly value="500"></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation" id="Quantity1" name="n500" /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total1" class="total" name="amt500" value="0" readonly></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de1" name="de1"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de1" name="de1"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de2" name="de2"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de3" name="de3"	 /></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de34" name="de34"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de34" name="de34"	 /></th>
 <th>	<input type="number"   class="needs-validation" value="0"	 id="de35" name="de35"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de36" name="de36"	 /></th>
 
@@ -1081,30 +1076,30 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="200" readonly class="note" id="note3" name="note3" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation" id="Quantity3" name="n200"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total3" class="total" name="amt200" value="0" readonly></th>
+<th><input type="hidden" value="200" readonly class="note" id="note3" name="note3" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation" id="Quantity3" name="n200"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total3" class="total" name="amt200" value="0" readonly></th>
 
 <th>	<input type="date"   class="needs-validation"  value="0"	 id="de4" name="de4"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de5" name="de5"	 /></th>
 <th>	<input type="number"  class="needs-validation" value="0"	 id="de6" name="de6"	 /></th>
 
-<th>	<input type="date"    class="needs-validation"  value="0"	 id="de37" name="de37"	 /></th>
+<th>	<input type="date"   class="needs-validation"  value="0"	 id="de37" name="de37"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de38" name="de38"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de39" name="de39"	 /></th>
 
 </tr>
 <tr>
 
-<th><input type="number" value="100" readonly class="note" id="note5" name="note5" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation" id="Quantity5" name="n100"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total5" class="total" name="amt100" value="0" readonly></th>
+<th><input type="hidden"" value="100" readonly class="note" id="note5" name="note5" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation" id="Quantity5" name="n100"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total5" class="total" name="amt100" value="0" readonly></th>
 
 <th>	<input type="date"   class="needs-validation"  value="0"	 id="de7" name="de7"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de8" name="de8"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de9" name="de9"	 /></th>
 
-<th>	<input type="date"    class="needs-validation"  value="0"	 id="de40" name="de40"	 /></th>
+<th>	<input type="date"   class="needs-validation"  value="0"	 id="de40" name="de40"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de41" name="de41"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de42" name="de42"	 /></th>
 
@@ -1112,11 +1107,11 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="50" readonly class="note" id="note7" name="note7" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"   id="Quantity7"  name="n50"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total7" class="total" name="amt50" value="0" readonly></th>
+<th><input type="hidden" value="50" readonly class="note" id="note7" name="note7" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"   id="Quantity7"  name="n50"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total7" class="total" name="amt50" value="0" readonly></th>
 
-<th>	<input type="date"  class="needs-validation"  value="0"	 id="de10" name="de10"	 /></th>
+<th>	<input type="date" class="needs-validation"  value="0"	 id="de10" name="de10"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de11" name="de11"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de12" name="de12"	 /></th>
 
@@ -1129,11 +1124,11 @@ function calculateFD() {
 
 <tr>
 
-<th><input type="number" value="20" readonly class="note" id="note9" name="note9" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity9"  name="n20"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total9" class="total" name="amt20" value="0" readonly></th>
+<th><input type="hidden"" value="20" readonly class="note" id="note9" name="note9" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"  id="Quantity9"  name="n20"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total9" class="total" name="amt20" value="0" readonly></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de13" name="de13"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de13" name="de13"	 /></th>
 <th>	<input type="number"  class="needs-validation"  value="0"	 id="de14" name="de14"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de15" name="de15"	 /></th>
 
@@ -1146,15 +1141,15 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="10" readonly class="note" id="note11" name="note11" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity11"  name="n10"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total11" class="total" name="amt10" value="0" readonly></th>
+<th><input type="hidden" value="10" readonly class="note" id="note11" name="note11" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"  id="Quantity11"  name="n10"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total11" class="total" name="amt10" value="0" readonly></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de16" name="de16"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de16" name="de16"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de17" name="de17"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de18" name="de18"	 /></th>
 
-<th>	<input type="date"   class="needs-validation" value="0"	 id="de49" name="de49"	 /></th>
+<th>	<input type="date"  class="needs-validation" value="0"	 id="de49" name="de49"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de50" name="de50"	 /></th>
 <th>	<input type="number"   class="needs-validation" value="0"	 id="de51" name="de51"	 /></th>
 
@@ -1163,10 +1158,10 @@ function calculateFD() {
 </tr>
 <tr> 
 
-<th><input type="number" value="10" readonly class="note" id="note13" name="note13" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity13" name="c10"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total13" class="total" name="amtc10" value="0" readonly></th>
-<th>	<input type="date"   class="needs-validation" value="0"	 id="de19" name="de19"	 /></th>
+<th><input type="hidden" value="10" readonly class="note" id="note13" name="note13" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"  id="Quantity13" name="c10"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total13" class="total" name="amtc10" value="0" readonly></th>
+<th>	<input type="date"  class="needs-validation" value="0"	 id="de19" name="de19"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de20" name="de20"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de21" name="de21"	 /></th>
 
@@ -1181,15 +1176,15 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="5" readonly class="note" id="note14" name="note14" /></th>
-<th><input type="number" id="Quantity14" onchange="multiply(this)" class="needs-validation"    name="c5"  /></th>
-<th><input type="number" id="total14" class="total" name="amtc5" value="0" readonly></th>
+<th><input type="hidden" value="5" readonly class="note" id="note14" name="note14" /></th>
+<th><input type="hidden" id="Quantity14" onchange="multiply(this)" class="needs-validation"    name="c5"  /></th>
+<th><input type="hidden" id="total14" class="total" name="amtc5" value="0" readonly></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de22" name="de22"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de22" name="de22"	 /></th>
 <th>	<input type="number"   class="needs-validation" value="0"	 id="de23" name="de23"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de24" name="de24"	 /></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de55" name="de55"	 /></th>
+<th>	<input type="date"  class="needs-validation"  value="0"	 id="de55" name="de55"	 /></th>
 <th>	<input type="number"  class="needs-validation" value="0"	 id="de56" name="de56"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de57" name="de57"	 /></th>
 
@@ -1200,9 +1195,9 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="2" readonly class="note" id="note15" name="note15" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity15"  name="c2"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total15" class="total" name="amtc2" value="0" readonly></th>
+<th><input type="hidden" value="2" readonly class="note" id="note15" name="note15" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"  id="Quantity15"  name="c2"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total15" class="total" name="amtc2" value="0" readonly></th>
 <th>	<input type="date"   class="needs-validation" value="0"	 id="de25" name="de25"	 /></th>
 <th>	<input type="number"  class="needs-validation"  value="0"	 id="de26" name="de26"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de27" name="de27"	 /></th>
@@ -1214,16 +1209,16 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th><input type="number" value="1" readonly class="note" id="note16" name="note16" /></th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity16" name="c1"  /></th>
-<th><input type="number" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
+<th><input type="hidden" value="1" readonly class="note" id="note16" name="note16" /></th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"  id="Quantity16" name="c1"  /></th>
+<th><input type="hidden" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
 
 
 <th>	<input type="date"   class="needs-validation"  value="0"	 id="de28" name="de28"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de29" name="de29"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de30" name="de30" /></th>
 
-<th>	<input type="date"   class="needs-validation"  value="0"	 id="de58" name="de58"	 /></th>
+<th>	<input type="date" class="needs-validation"  value="0"	 id="de58" name="de58"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de59" name="de59"	 /></th>
 <th>	<input type="number"   class="needs-validation"  value="0"	 id="de60" name="de60"	 /></th>
 
@@ -1231,11 +1226,11 @@ function calculateFD() {
 
 </tr>
 <tr>
-<th> <input   readonly value="TOTAL CASH " class="note"  /></th>
+<th> <input  type="hidden" readonly value="TOTAL CASH " class="note"  /></th>
 <th></th>
-<th> <input  type="number" value="0" class="total" id="tc" name="tc" readonly ></th>
+<th> <input type="hidden"  value="0" class="total" id="tc" name="tc" readonly ></th>
 <th> <input   readonly value="ERSHAD OPENING BALANCE " class="note" name="note24" /></th>
-<th> <input  type="number" value="0" class="total" id="aof" name="aof" readonly ></th>
+<th> <input   type="number" value="0" class="total" id="aof" name="aof" readonly ></th>
 
 
 <th> <input   readonly value="ERSHAD WITHDRAWAL " class="note" name="note24" /></th>
@@ -1248,34 +1243,6 @@ function calculateFD() {
 <th> <a type="button" onclick="multiply();"> <input   readonly value="ERSHAD Closing BALANCE " class="note" name="note24" ></a></th>
 <th> <a type="button"  onclick="ersh();"><input  type="number"  class="total"  id="ofe" name="oe" readonly></a></th>
 
-
-
-
-</tr>
-<tr>
-
-
-
-
-
-<th></th>
-</tr>
-
-<tr>
-
-
-</tr>
-
-
-
-
-
-
-
-
-<tr>  <th type="hidden" colspan="7"><button type="hidden" class="button button4" onclick="myFunction()"><i class="fa fa-save"></i> সংরক্ষণ   </button>
-
-<p  id="demo"></p></th>  </tr>
 
 
 </table>
