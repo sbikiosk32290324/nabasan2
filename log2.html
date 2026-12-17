@@ -1370,13 +1370,13 @@ function Search1(pNo="")
 		 
 }
 	
-	function Search3(pNo="")
+function Search3(pNo="")
 {
         var no = $('#sl').val();
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbx9rtIwK0t5STdTiG7WGjrIOFF8YPeXj3HDhqQuc59FWiaOxHL4naK1Q6fpisIAz23eGQ/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbxIoDvGGm4vEmrdbh03JQCxKW5bgRf-f011LYLlRYFa8xwrXE-a_ZsjRaoP4ETjoUfW6w/exec?page=search&no="+no,
         function (data) {
 
          
@@ -1418,10 +1418,10 @@ document.getElementsByName("csb")[0].value = value[6];
 document.getElementsByName("acc")[0].value = value[7];
 document.getElementsByName("jjby")[0].value = value[8];
 document.getElementsByName("sby")[0].value = value[9];
-document.getElementsByName("loan")[0].value = value[11];
-document.getElementsByName("yono")[0].value = value[12];
-document.getElementsByName("rdo")[0].value = value[13];
-document.getElementsByName("stdr")[0].value = value[14];
+document.getElementsByName("rdo")[0].value = value[11];
+document.getElementsByName("stdr")[0].value = value[12];
+document.getElementsByName("loan")[0].value = value[13];
+document.getElementsByName("yono")[0].value = value[14];
 document.getElementsByName("rdd")[0].value = value[15];
 document.getElementsByName("atmd")[0].value = value[16];
 document.getElementsByName("atmw")[0].value = value[17];
@@ -1431,7 +1431,13 @@ document.getElementsByName("dep")[0].value = value[20];
 document.getElementsByName("wit")[0].value = value[21];
 document.getElementsByName("mtr")[0].value = value[22];
 document.getElementsByName("ttran")[0].value = value[23];
-
+document.getElementsByName("sl")[0].value = value[24];
+document.getElementsByName("par")[0].value = value[27];
+document.getElementsByName("par1")[0].value = value[28];
+document.getElementsByName("par2")[0].value = value[29];
+document.getElementsByName("tran11")[0].value = value[30];
+document.getElementsByName("rdrmt")[0].value = value[31];
+document.getElementsByName("ppf")[0].value = value[32];
 					
                 
               }
@@ -1440,13 +1446,14 @@ document.getElementsByName("ttran")[0].value = value[23];
               i = i + 1;
             });
 
-          
+          scb()
 
           }
         });
 		$('#exampleModal').modal('hide');
 		 
 }
+
  function customAlert() {
             const message = 
                 "Cash Count";
@@ -1616,7 +1623,47 @@ function calculateFD() {
   window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
 }
  
+ function updateChart() {
+    // ১. ৩টি ইনপুট থেকে মান নেওয়া
+    let v1 = parseFloat(document.getElementById("par").value) || 0;
+    let v2 = parseFloat(document.getElementById("par1").value) || 0;
+    let v3 = parseFloat(document.getElementById("par2").value) || 0;
 
+    // ২. মোট যোগফল বের করে TOTAL TRAN (ttran) এবং total23-এ বসানো
+    let total = v1 + v2 + v3;
+    document.getElementById("ttran").value = total;
+    document.getElementById("total23").value = total;
+
+    // সব ০ থাকলে চার্ট ধূসর দেখাবে
+    if (total === 0) {
+      document.getElementById("pieChart").style.background = "conic-gradient(#ddd 0% 100%)";
+      document.getElementById("txt1").innerText = "KO TRANSACTION: 0%";
+      document.getElementById("txt2").innerText = "SUB KO 3246: 0%";
+      document.getElementById("txt3").innerText = "SUBKO 32410: 0%";
+      return;
+    }
+
+    // ৩. TOTAL TRAN এর সাথে পার্সেন্টেজ হিসাব করা
+    let p1 = (v1 / total) * 100;
+    let p2 = (v2 / total) * 100;
+    let p3 = (v3 / total) * 100;
+
+    // ৪. গোল বৃত্তে রঙ বসানো
+    let end1 = p1;
+    let end2 = p1 + p2;
+
+    document.getElementById("pieChart").style.background = `conic-gradient(
+      #ff5733 0% ${end1}%,
+      #3380ff ${end1}% ${end2}%,
+      #28a745 ${end2}% 100%
+    )`;
+
+    // ৫. নিচের লেখা আপডেট করা
+    document.getElementById("txt1").innerText = `KO TRANSACTION: ${p1.toFixed(1)}%`;
+    document.getElementById("txt2").innerText = `SUB KO 3246: ${p2.toFixed(1)}%`;
+    document.getElementById("txt3").innerText = `SUBKO 32410: ${p3.toFixed(1)}%`;
+  }
+  
   
 		
     </script>
@@ -1910,9 +1957,21 @@ function calculateFD() {
    </div>
  </div>
     <div class="center">
-      <table  ><tr>
+      <table  >
+	  <tr>
+	  <th ><input   class="top" readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0" class="top2"  id="bcw" name="bcw" >	</th>
+	  <th><input  class="top" readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="top2"  id="bcd" name="bcd"  >	</th></tr>
+	  
+	  <tr>
                                   
-<td class="top">    	ACCOUNT		</td><td>	            <input  type="number" value="0" class="top2"    id="acc"    name="acc"  >	</td>
+<td class="top">    	TRANSFAR		</td><td>	            <input  type="number" value="0" class="top2"    id="tran11"    name="tran11"  >	</td>
+<td class="top">	    NEFT		</td><td>	            <input  type="number" value="0" class="top2"    id="rdrmt"   name="rdrmt"  >	</td></tr>
+	  
+	  
+	  <tr>
+ <th class="top"  scope="col">OPENING SYSTEM BALANCE</th> <th >  <input  type="number"  class="top3" name="osb" id="osb" value="0" ></th>
+<th class="top"  scope="col">CLOSING SYSTEM BALANCE </th> <th > <a type="button"  onclick="scb();"><input class="top3" type="number" id="csb"   name="csb" value="" required readonly></a> </th>  </tr>                               
+<tr><td class="top">    	ACCOUNT		</td><td>	            <input  type="number" value="0" class="top2"    id="acc"    name="acc"  >	</td>
 <td class="top">	    JJBY		</td><td>	            <input  type="number" value="0" class="top2"    id="jjby"   name="jjby"  >	</td></tr>
 <tr><td class="top">	SBY		</td><td>	                <input  type="number"  value="0" class="top2"   id="sby"    name="sby"  >	</td>
 <td class="top">	    APY		</td><td>	                <input  type="number" value="0" class="top4"    id="apy"    name="apy"  >	</td></tr>
@@ -1920,32 +1979,100 @@ function calculateFD() {
 <td class="top">	    STDR OPE</td><td>                   <input  type="number" value="0" class="top2"    id="stdr"   name="stdr"  >	</td></tr>
 <tr><td class="top">	RD DEP</td><td>             	    <input  type="number" value="0" class="top2"    id="loan"   name="loan" readonly >	</td>
 <td class="top">	    LOAN DEP</td><td>	                <input  type="number" value="0" class="top2"    id="yono"   name="yono" readonly >	</td></tr>
-<tr><td class="top">	ATM DEP</td><td>	                <input  type="number" value="0" class="top2"    id="rdd"    name="rdd" readonly >	</td>
-<td class="top">	    YONO Cash</td><td>	                <input  type="number" value="0" class="top2"    id="atmd"   name="atmd" readonly >	</td></tr>
+<tr><td class="top">	ATM DEP</td><td>	                <input  type="number" value="0" class="top2"    id="atmd"    name="atmd"     readonly >	</td>
+<td class="top">	    YONO Cash</td><td>	                <input  type="number" value="0" class="top2"  id="rdd"  name="rdd" readonly >	</td></tr>
 <tr><td class="top">	ATM WITHD</td><td>	                <input  type="number" value="0" class="top2"    id="atmw"   name="atmw" readonly >	</td>
 <td class="top">	    AEPS DEP</td><td>               	<input  type="number" value="0" class="top2"    id="aepsd"  name="aepsd" readonly >	</td></tr>
 <tr><td class="top">	AEPS WITHD	</td><td>       	    <input  type="number" value="0" class="top2"    id="aepsw"  name="aepsw" readonly >	</td>
 <td class="top">	    DEPOSIT		</td><td>	            <input  type="number" value="0" class="top2"    id="dep"   name="dep" readonly >	</td></tr>
 <tr><td class="top">	WITHD RAWAL		</td><td>   	    <input  type="number" value="0" class="top2"    id="wit"   name="wit" readonly >	</td>
 <td class="top">	    MONY TRAN</td><td>	                <input  type="number" value="0" class="top2"    id="mtr"   name="mtr" readonly >	</td></tr>
-<tr><td class="top">	TOTAL TRAN</td><td>	                <input  type="number" value="0" class="top2" id="ttran" name="ttran" readonly >	</td>
+
 <td class="top">	    PPF & SSY		</td><td>       	<input  type="number" value="0" class="top4" id="ppf" name="ppf" >	</td></tr>
 <tr><td class="top">	KYC UPDATE		</td><td>   	    <input  type="number" value="0" class="top4" id="ssy" name="ssy"  >	</td>
+<td class="top">	    AOF 	</td><td>               	<input  type="number" value="0" class="top4" id="aof" name="aof"  >	</td></tr>
+<tr><td class="top">	MINI STATEMENT		</td><td>	    <input  type="number" value="0" class="top4" id="kyc" name="kyc"  >	</td>
+<td class="top">	    FI LEGACY</td><td>              	<input  type="number" value="0" class="top4" id="pfif" name="pfif"  >	</td></tr>
+	<tr><td class="top"> CBDC</td><td>              	<input  type="number" value="0" class="top4" id="cbdc" name="cbdc"  >	</td>
+	<td class="top">	  What's app Banking </td><td>              	<input  type="number" value="0" class="top4" id="wab" name="wab"  >	</td></tr>
+	<tr><td class="top">Cyber Vaultedge Plan</td><td>              	<input  type="number" value="0" class="top4" id="cv" name="cv"  >	</td>
+		<td class="top">Parsonal Accident insurance</td><td>              	<input  type="number" value="0" class="top4" id="pai" name="pai"  >	</td>
+		
+	
+</tr>
+<tr>
+
+ 
+
+<th class="top"  scope="col">TOTAL DEPOSIT </th> <th > <input class="top3" type="number" id="tds"   name="tds" value="" required readonly> </th>
+<th class="top"  scope="col">TOTAL DEP AMT</th> <th > <input class="top3" type="number" id="tda"   name="tda" value="" required readonly> </th>
 
 </tr>
-<tr><th colspan="2" ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1usN3_5SCkQG9ZT2JLTwkhKZ7MHrEFt4VKr5l6T6mmno/edit?gid=1441275226#gid=1441275226">TRANSSACTION</a></th>
-<th colspan="2" class="right"><button type="button" class="button button4" onclick="Search3();">SHOW REPORT</button></th>
+<tr> 
+ 
+
+
+<th class="top"  scope="col">TOTAL WDL </th> <th > <input    id="tws"   class="top3" name="tws"  ></th>
+<th class="top"  scope="col"> TOTAL WDL AMT</th> <th > <input    id="twa"   class="top3" name="twa"  ></th>
+
+  </tr>
+<tr><th  class="right" ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1usN3_5SCkQG9ZT2JLTwkhKZ7MHrEFt4VKr5l6T6mmno/edit?gid=1441275226#gid=1441275226">TRANSSACTION</a>
+	<th  class="right"><a type="button" class="button button4" onclick="Search3();">SHOW REPORT</a></th>  <th  class="right"><a type="button" class="button button4" onclick="sendwhatsapp();">BC report post</a></th>
+		 <th  class="right"><a type="button" class="button button4" onclick="sendreport();">KO report</a></th>
+		  
+</tr>
+ <table>
+    <tr>
+      <th><input type="hidden" id="total23" name="ab1" value="0" readonly></th>
+    </tr>
+    <tr>
+	
+      <td ><input  readonly value="KO 32311337 TRANSACTION" class="top" /></td>
+      <td><input type="number" value="0" class="top2" id="par" name="par" oninput="updateChart()"></td>
+    </tr>
+    <tr>
+      <td ><input  readonly value="SUB KO 323113372 TRANSACTION" class="top"  /></td>
+      <td><input type="number" value="0" class="top2" id="par1" name="par1" oninput="updateChart()"></td>
+    </tr>
+    <tr>
+      <td ><input  readonly value="SUBKO 3231133710 TRANSACTION" class="top"  /></td>
+      <td><input type="number" value="0" class="top2" id="par2" name="par2" oninput="updateChart()"></td>
+    </tr>
+    <!-- আপনার নতুন যোগ করা TOTAL TRAN রো -->
+    <tr>
+      <td ><input  readonly value="TOTAL TRAN " class="top"  /></td>
+      <td><input type="number" value="0" class="top2" id="ttran" name="ttran" readonly></td>
+    </tr>
+  </table>
+
+  <!-- গোল বৃত্ত (Pie Chart) -->
+  
 </tr>
 
 <tr></th>
 </tr>
 <tr><th scope="col" type="hidden"  ></th><th><input type="hidden"  name="sln" id="sln"value="1" readonly ></th>  
 			</tr>
-      <tr><th colspan="3" class="right"><button type="button" class="button button4" onclick="sendwhatsapp();">BC report post</button></th>
-		  <tr><th colspan="3" class="right"><a type="button" class="button button4" onclick="sendreport();">BC report post</a></th>
-</tr>
+      
 </table>
     </div>
+	  <div class="pie-chart" onclick="updateChart();" id="pieChart"></div>
+
+  <!-- পার্সেন্টেজ দেখানোর জায়গা -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="color-box" style="background: #ff5733;"></div>
+      <span style="background: #ff5733;" id="txt1">KO 324 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #3380ff;"></div>
+      <span style="background: #3380ff;" id="txt2">SUB KO 3246 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #28a745;"></div>
+      <span style="background: #28a745;" id="txt3">SUBKO 32410 Parsentage: 0%</span>
+    </div>
+  </div>	
                   
         </form>
 	 </body>
