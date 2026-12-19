@@ -24,42 +24,6 @@
 
 
 	<style>
-	.border-box {
-    width: 100%;
-    
-    border-radius: 10px;
-    overflow: hidden;
-    
-    padding: 1px 0;
-	position: absolute;
-   top: 0;
-   right: 8%;
-   left:11%;
-  
-  
- 
-}
-
-.moving-text {
-    display: inline-block;
-    white-space: nowrap;
-    font-size: 16px;
-	
-    
-    font-weight: bold;
-    animation: slide 40s linear infinite;
-	
-}
-
-@keyframes slide {
-    from {
-        transform: translateX(-100%);
-    }
-    to {
-        transform: translateX(100%);
-    }
-}
-	
 
 		.sidebar {
   margin: 0;
@@ -104,7 +68,7 @@
  }
  body {
 
-	 background-image: url("IMG20251220105123_01.jpg");
+	 background-image: url("IMG20251221104414.jpg");
 	background-size: 109%;
 	  width: 80%;
 	height: 92%;
@@ -128,7 +92,7 @@ position: fixed;
  .center
  {
   
-  background:rgba(23, 4, 0, 0.50);
+  background:#011d10;
   position: fixed;
    top: 20%;
    right: 0%;
@@ -140,6 +104,7 @@ position: fixed;
    position: absolute;
    top: 0;
    right: 0;
+  
  }
  
 
@@ -149,8 +114,8 @@ position: fixed;
 .custom-alert {
     visibility: hidden;
     position: fixed;
-    top: 60%;
-    left: 50%;
+    top: 55%;
+    left: 40%;
     transform: translate(-50%, -50%);
     
     border: 1px solid #77bb77;
@@ -229,13 +194,7 @@ text-align: center;
     background-color: #3e8e41;
 }  
 
-.massage1 {
-color: red;
-border: none;  
-width:2000px;
-background-color:#021c20;
-    
-   }  
+
 
 .massage {
   font-size: 14px;
@@ -243,11 +202,7 @@ width:1000px;
     height:50px;
    }  
 
-  .micmatch
-  {
-    background-color: color(srgb red green blue);
-    color: color(srgb red green blue);
-  }
+  
 	
 
 
@@ -310,6 +265,15 @@ width:1000px;
 	font-size: 12px;
 	
 	}
+	.note1 {
+	background-color:#82181A;
+	text-align:left;
+	color:#FFFFFF;
+	
+	padding: 2px 5px;
+	font-size: 12px;
+	
+	}
 .total 
 {
 	background-color:#1603e9;
@@ -323,11 +287,22 @@ width:1000px;
 
 .top
 {
-	background-color:ff5733;
+	background-color:#011d10;
+	text-align:center;
+	color: #50fa67;
+	font-size: 12px;
+	text-align:left;
+	border:none;
+	}
+  .tops{
+  background-color:ff5733;
 	text-align:center;
 	color: #faa250;
 	font-size: 12px;
 	text-align:left;
+  position: fixed;
+    top: 10%;
+    left: 70%;
 	}
 	.top1
 {
@@ -398,7 +373,164 @@ input {
 	
 }
 
+button {
+    position: relative;
+    display: inline-block;
+    color: rgba(255, 255, 255, .4);
+    font-size: 1.5em;
+    letter-spacing: .1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: #262c37;
+    padding: 2px 10px;
+    transition: .5s;
+    transition-delay: .8s;
+}
 
+button:hover {
+    color: var(--clr);
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 5px var(--clr);
+    transition-delay: 1ms;
+}
+
+button span {
+    position: absolute;
+    display: block;
+    background: var(--clr);
+    box-shadow: 0 0 5px var(--clr);
+}
+
+button span:nth-child(1) {
+    left: 0;
+    top: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+button:hover span:nth-child(1) {
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+button span:nth-child(2) {
+    right: 0;
+    top: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+button:hover span:nth-child(2) {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+button span:nth-child(3) {
+    right: 0;
+    top: 0;
+    width: 1.5px;
+    height: 100%;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform .5s;
+    transition-delay: .4s;
+}
+
+button:hover span:nth-child(3) {
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+button span:nth-child(4) {
+    left: 0;
+    top: 0;
+    width: 1.5px;
+    height: 100%;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform .5s;
+    transition-delay: .4s;
+}
+
+button:hover span:nth-child(4) {
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+button span:nth-child(5) {
+    left: 0;
+    bottom: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+    transition-delay: .8s;
+}
+
+button:hover span:nth-child(5) {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+button span:nth-child(6) {
+    right: 0;
+    bottom: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .5s;
+    transition-delay: .8s;
+}
+
+button:hover span:nth-child(6) {
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+ 
+ 
+
+  /* গোল চার্টের ডিজাইন */
+  .pie-chart {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(#ddd 0% 100%);
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+	position: fixed;
+   top: 0%;
+   right: 80%;
+  }
+
+  /* নিচের পার্সেন্টেজ লেখার ডিজাইন */
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+	position: fixed;
+   top: 0%;
+   right: 70%;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  .color-box {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border-radius: 3px;
+  }
 
 
 	</style>
@@ -1044,7 +1176,7 @@ function Search(pNo="")
 				document.getElementsByName("date")[0].value = dt;
 									document.getElementsByName("ob")[0].value = value[2];
 									
-									document.getElementsByName("cb")[0].value = value[3];
+									
 									document.getElementsByName("mb")[0].value = value[4];
 									
 									document.getElementsByName("n500")[0].value = value[5];
@@ -1228,7 +1360,7 @@ function Search1(pNo="")
 				document.getElementsByName("date")[0].value = dt;
 									document.getElementsByName("ob")[0].value = value[2];
 									
-									document.getElementsByName("cb")[0].value = value[3];
+									
 									document.getElementsByName("mb")[0].value = value[4];
 									
 									document.getElementsByName("n500")[0].value = value[5];
@@ -1370,7 +1502,7 @@ function Search1(pNo="")
 		 
 }
 	
-function Search3(pNo="")
+	function Search3(pNo="")
 {
         var no = $('#sl').val();
 
@@ -1409,6 +1541,7 @@ function Search3(pNo="")
 				
 				
 				
+				
 document.getElementsByName("tds")[0].value = value[1];
 document.getElementsByName("tda")[0].value = value[2];
 document.getElementsByName("tws")[0].value = value[3];
@@ -1438,6 +1571,7 @@ document.getElementsByName("par2")[0].value = value[29];
 document.getElementsByName("tran11")[0].value = value[30];
 document.getElementsByName("rdrmt")[0].value = value[31];
 document.getElementsByName("ppf")[0].value = value[32];
+
 					
                 
               }
@@ -1446,14 +1580,13 @@ document.getElementsByName("ppf")[0].value = value[32];
               i = i + 1;
             });
 
-          scb()
+          
 
           }
         });
 		$('#exampleModal').modal('hide');
 		 
 }
-
  function customAlert() {
             const message = 
                 "Cash Count";
@@ -1615,15 +1748,7 @@ function calculateFD() {
         }
     });
 }
- if (sessionStorage.getItem("loggedIn") !== "true") {
-      window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-    }
- function logout() {
-  sessionStorage.removeItem("loggedIn");
-  window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-}
- 
- function updateChart() {
+function updateChart() {
     // ১. ৩টি ইনপুট থেকে মান নেওয়া
     let v1 = parseFloat(document.getElementById("par").value) || 0;
     let v2 = parseFloat(document.getElementById("par1").value) || 0;
@@ -1663,7 +1788,15 @@ function calculateFD() {
     document.getElementById("txt2").innerText = `SUB KO 3246: ${p2.toFixed(1)}%`;
     document.getElementById("txt3").innerText = `SUBKO 32410: ${p3.toFixed(1)}%`;
   }
-  
+ //if (sessionStorage.getItem("loggedIn") !== "true") {
+  //    window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+   // }
+ //function logout() {
+ // sessionStorage.removeItem("loggedIn");
+ // window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+//}
+ 
+
   
 		
     </script>
@@ -1690,30 +1823,39 @@ function calculateFD() {
                <input type="hidden"  id="StartRow" name="StartRow" value="0"> 
                <input type="hidden"  id="RowCount" name="RowCount" value="0"> 
 			   <div id="custom-alert" class="custom-alert">
-<div class="alert-content">
+<div class="alert-content"><div class="alert-content"><div class="position-absolute top-0 end-0"><button id="cancel-btn" type="button" class="btn-close" aria-label="Close"
+                    onclick="cancelAction1()"> </button></div>
 <span id="alert-message"></span>
 
 
 <table  onchange="multiply(this)" >
 <thead class="table-success">
 <tr>
+<th><input   class="note1"  readonly value="OPENING BALANCE "></th> <th ><input class="note" type="number" id="total26_1"   name="ob" value="500000" required readonly></th>
+<th><input   class="note1"  readonly value="OPENING SYSTEM BALANCE "></th> <th >  <input class="note" type="number"   name="osb" id="osb" value="0" ></th>
+<th ><input   class="note1"  readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0"  class="needs-validation"  id="bcw" name="bcw" >	</th></tr>
+<tr><th ><input   class="note1"  readonly value="OPENING HANDBALANCE"> </th> <th><input class="note" onchange="multiply(this)" type="number" id="1input" name="mpa"  ></th></th>
+<th><input  readonly value="MISMATCH BALANCE " class="note1" /> </th> <th > <input  type="number" onchange="multiply(this)" class="note" name="mb" id="db" value="0" >  </th>
+<th><input   class="note1"  readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="needs-validation"  id="bcd" name="bcd"  >	</th></tr>
+
+
+</tr>
 
 <tr>
 
-<th class="top"> NOTE</th>
-<th class="top">Quantity</th>
-<th class="top">TOTAL AMOUNT </th>
+<th class="top3"> NOTE</th>
+<th class="top3">Quantity</th>
+<th class="top3">TOTAL AMOUNT </th>
 
-<th class="top"> DAMAGE NOTE</th>
-<th class="top"> Quantity</th>
-<th class="top">TOTAL AMOUNT </th>
+<th class="top3"> DAMAGE NOTE</th>
+<th class="top3"> Quantity</th>
+<th class="top3">TOTAL AMOUNT </th>
+
 
 
 
 </tr>
-</tr>
 <tr>
-
 <th ><input  type="number"id="note1" name="note" class="note"  readonly value="500"></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation" id="Quantity1" name="n500" /></th>
 <th><input type="number" onchange="multiply(this)" id="total1" class="total" name="amt500" value="0" readonly></th>
@@ -1782,6 +1924,7 @@ function calculateFD() {
 
 
 </tr>
+
 <tr> 
 
 <th><input type="number" value="10" readonly class="note" id="note13" name="note13" /></th>
@@ -1791,7 +1934,9 @@ function calculateFD() {
 <th><input readonly type="number" id="non" name="Quantity20" class="needs-validation"  onchange="multiply(this)" required></th>
 <th><input type="number" onchange="multiply(this)" id="total20" class="total" class="total" name="total20" value="0" readonly></th>
 
-
+<th><input type="hidden" readonly value="ASRAMMORE BALANCE " class="note" name="note17" />  </th>
+<th><input type="hidden" onchange="multiply(this)" class="needs-validation"   name="ap" id="anup" required></th>
+<th><input type="hidden" onchange="multiply(this)" id="total17" class="total" name="ap1" value="0" readonly></th>
 
 
 
@@ -1802,9 +1947,7 @@ function calculateFD() {
 <th><input type="number" id="Quantity14" onchange="multiply(this)" class="needs-validation"    name="c5"  /></th>
 <th><input type="number" id="total14" class="total" name="amtc5" value="0" readonly></th>
 
-<th><input type="hidden"  readonly value="ASRAMMORE BALANCE "  name="note17" />  </th>
-<th><input type="hidden" onchange="multiply(this)"  value="0"  name="ap" id="anup" readonly></th>
-<th><input type="hidden" onchange="multiply(this)"  id="total17"  value="0" name="ap1" value="0" readonly></th>
+
 
 
 
@@ -1814,9 +1957,11 @@ function calculateFD() {
 <th><input type="number" value="2" readonly class="note" id="note15" name="note15" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity15"  name="c2"  /></th>
 <th><input type="number" onchange="multiply(this)" id="total15" class="total" name="amtc2" value="0" readonly></th>
+<th> <a type="button"  onclick="multiply();"><input  readonly value="NEGATIVE BALANCE " class="note1" name="note23" /></a></th>
 <th><input  readonly value="Nabasan Balance " class="note" name="note18" /></th>
-<th><a href="https://sbikiosk32290324.github.io/nabasan2/NCASH.html"target="_blank"><input type="number" onchange="multiply(this)"  class="note" name="sp" id="dipika" readonly></a></th>
-<th><input type="number" onchange="multiply(this)" class="note" id="total18"  name="sp1" value="0" readonly></th>
+<th><input  readonly value="OFFICE STATIONERY PAYMENT " class="note" name="note19" /> </th>
+
+<th><input type="hidden" onchange="multiply(this)" class="note" id="total18"  name="sp1" value="0" readonly></th>
 
 
 
@@ -1828,8 +1973,8 @@ function calculateFD() {
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity16" name="c1"  /></th>
 <th><input type="number" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
 
-
-	<th><input  readonly value="OFFICE STATIONERY PAYMENT " class="note" name="note19" /> </th>
+<th><a type="button"  onclick="add ();" ><input type="number" value=""class="button button4" readonly id="ac" name="ab"></a></th>
+<th><a href="https://sbikiosk32290324.github.io/nabasan2/NCASH.html"target="_blank"><input type="number" onchange="multiply(this)"  class="note" name="sp" id="dipika" readonly></a></th>	
 <th><input type="number" onchange="multiply(this)"  class="needs-validation" name="lb"  id="1b" ></th>
 <th><input type="hidden" onchange="multiply(this)" id="total19" class="total" name="lb1" value="0" readonly></th>
 
@@ -1837,21 +1982,45 @@ function calculateFD() {
 </tr>
 <tr>
 
-<th> <input  readonly value="BC CASH BALANCE " class="note" name="note21" /></th>
+<th><input type="number" value="1" readonly class="note" id="note16" name="note16" /></th>
+<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity16" name="c1"  /></th>
+<th><input type="number" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
+
+
+<th ><input  readonly value="CALCULAT CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="ccb"   name="ccb" value="" required readonly> </th>
+
+
+</tr>
+<tr>
+
+<th> <input  readonly value="CURRENT SYS BAL " class="note" name="note21" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="bc" name="sb"></th>
-<th><input type="hidden"onchange="multiply(this)" id="total21" class="total" name="sb1" value="0" readonly></th>
+<th ><input  readonly value="CLOSING SYS BAL" class="note1"  /> </th> <th > <a type="button"  onclick="scb();"><input class="note" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
+
 
 <th><input  readonly value="EXC " class="note" name="note22" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"   id="exc" name="mp"></th>
 <th><input type="hidden" onchange="multiply(this)" id="total22" class="total" name="mp1" value="0" readonly></th>
-
+<th><input type="hidden"onchange="multiply(this)" id="total21" class="total" name="sb1" value="0" readonly></th>
 
 </tr>
 <tr>
 
 <th><input  readonly value="PENDING CASH " class="note" name="note25" /> </th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="pc" name="pc"></th>
-<th><input type="hidden" onchange="multiply(this)" id="total25" class="total" name="pc1" value="0" readonly></th>
+
+<th ><input  readonly value="CLOSING CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="cch"   name="cch" value="" required readonly> </th>
+<th ><input  readonly value="Closing TOTAL BALANCE " class="note1" /> </th><th ><input class="note" type="number" id="TH"   name="TH" value="" required readonly> </th>
+
+<tr>
+<th class="top3"> </th>
+<th class="top3"></th>
+<th class="top3"> </th>
+
+<th class="top3"> </th>
+<th class="top3"> </th>
+<th class="top3"></th></tr>
+<tr>
 
 
 <th> <input   readonly value="ERSHAD OPENING BALANCE " class="note" name="note24" /></th>
@@ -1867,6 +2036,7 @@ function calculateFD() {
 <th> <a type="button" onclick="multiply();"> <input   readonly value="ERSHAD Closing BALANCE " class="note" name="note24" ></a></th>
 <th> <a href="https://sbikiosk32290324.github.io/nabasan2/er.html"target="_blank"><input  type="number"  class="total" id="ofe" name="oe" readonly></a></th>
 <th><input type="hidden" onchange="multiply(this)" id="total24" class="total" name="oe1" value="0" readonly></th>
+<th><input type="hidden" onchange="multiply(this)" id="total25" class="total" name="pc1" value="0" readonly></th>
 </tr>
 <tr>
 
@@ -1893,10 +2063,7 @@ function calculateFD() {
  </div>
     
                 
-                <button id="cancel-btn" class="button button4"
-                    onclick="cancelAction1()"><i class="fa fa-close"></i>
-                    Cancel
-                </button>
+                
             </div>
         </div>
     </div>
@@ -1908,43 +2075,12 @@ function calculateFD() {
    <a style="font-size:20px;color:#50fa67">SBI Kiosk SEORA HATI</a><div class="border-box"><div class="moving-text">
        <input class="massage1" onchange="multiply(this)" type="massage" id="1input" name="mpa"  >
     </div></div>
-   <table ><tr>
-<th class="top" scope="col">OPENING BALANCE </th> <th ><input class="top3" type="number" id="total26_1"   name="ob" value="150000" required readonly></th>
-<th class="top"  scope="col">Closing BALANCE  </th> <th > <input   type="number" onchange="multiply(this)" id="all_total"  value="0" class="top3" name="cb"  ></th> 
-<th class="top"  scope="col">MISMATCH BALANCE </th> <th > <input  type="number" onchange="multiply(this)"  class="top3" name="mb" id="db" value="0" >  </th>
-<th class="top"  scope="col">TOTAL DEPOSIT </th> <th > <input class="top3" type="number" id="tds"   name="tds" value="" required readonly> </th>
-<th class="top"  scope="col">TOTAL DEP AMT</th> <th > <input class="top3" type="number" id="tda"   name="tda" value="" required readonly> </th>
-<th class="top"  scope="col">BC WITHDRAWAL </th> <th >	<input  type="number" value="0"  class="form-control"  id="bcw" name="bcw" >	</th>
-</tr>
-<tr> 
- 
-<th class="top"  scope="col">OPENING SYSTEM BALANCE</th> <th >  <input  type="number"  class="top3" name="osb" id="osb" value="0" ></th>
-<th class="top"  scope="col">CLOSING SYSTEM BALANCE </th> <th > <a type="button"  onclick="scb();"><input class="top3" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
-<th class="top"  scope="col">CLOSING CASH HANDBALANCE </th> <th > <input class="top3" type="number" id="cch"   name="cch" value="" required readonly> </th>
-<th class="top"  scope="col">TOTAL WDL </th> <th > <input    id="tws"   class="top3" name="tws"  ></th>
-<th class="top"  scope="col"> TOTAL WDL AMT</th> <th > <input    id="twa"   class="top3" name="twa"  ></th>
-<th class="top"  scope="col">BC DEPOSIT </th> <th >	<input  type="number" value="0"  class="form-control"  id="bcd" name="bcd"  >	</th>
-  </tr>
-  <tr>        
-   
-  <th> <a type="button"  onclick="multiply();"><input  readonly value="NEGATIVE BALANCE " class="note" name="note23" /></a></th>
-<th><a type="button"  onclick="add ();" ><input type="number" value=""class="button button4" readonly id="ac" name="ab"></a></th>
-<th class="top"  scope="col">TOTAL BALANCE </th><th ><input class="top3" type="number" id="TH"   name="TH" value="" required readonly> </th> 
-<th><input type="hidden"  onchange="multiply(this)" id="total23"  name="ab1" value="0" readonly></a></th>  
-
-<th></th><th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th><th></th>
-<th></th>
-<th></th>
-
+   <table >
               
 
 <th scope="col" class="top" >SEARCH Date <input type="date"  class="btn1" placeholder="search data" novalidate id="dt"  name="date"   required >
-  <button  type="button" class="button button5" onclick="Search1();"><i class="bi bi-search"></i></button></th></tr> 
+  <button  type="button" class="button button5" onclick="Search1();"><i class="bi bi-search"></i></button></th>
+   <th > <input   type="hidden" onchange="multiply(this)" id="all_total"  value="0" class="top3" name="cb"  ></th></tr> 
                                  </table>
                                  
    <div class="header-right">
@@ -1957,21 +2093,15 @@ function calculateFD() {
    </div>
  </div>
     <div class="center">
-      <table  >
-	  <tr>
-	  <th ><input   class="top" readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0" class="top2"  id="bcw" name="bcw" >	</th>
-	  <th><input  class="top" readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="top2"  id="bcd" name="bcd"  >	</th></tr>
-	  
-	  <tr>
+      <table  > <tr>
                                   
 <td class="top">    	TRANSFAR		</td><td>	            <input  type="number" value="0" class="top2"    id="tran11"    name="tran11"  >	</td>
 <td class="top">	    NEFT		</td><td>	            <input  type="number" value="0" class="top2"    id="rdrmt"   name="rdrmt"  >	</td></tr>
 	  
 	  
 	  <tr>
- <th class="top"  scope="col">OPENING SYSTEM BALANCE</th> <th >  <input  type="number"  class="top3" name="osb" id="osb" value="0" ></th>
-<th class="top"  scope="col">CLOSING SYSTEM BALANCE </th> <th > <a type="button"  onclick="scb();"><input class="top3" type="number" id="csb"   name="csb" value="" required readonly></a> </th>  </tr>                               
-<tr><td class="top">    	ACCOUNT		</td><td>	            <input  type="number" value="0" class="top2"    id="acc"    name="acc"  >	</td>
+                                  
+<td class="top">    	ACCOUNT		</td><td>	            <input  type="number" value="0" class="top2"    id="acc"    name="acc"  >	</td>
 <td class="top">	    JJBY		</td><td>	            <input  type="number" value="0" class="top2"    id="jjby"   name="jjby"  >	</td></tr>
 <tr><td class="top">	SBY		</td><td>	                <input  type="number"  value="0" class="top2"   id="sby"    name="sby"  >	</td>
 <td class="top">	    APY		</td><td>	                <input  type="number" value="0" class="top4"    id="apy"    name="apy"  >	</td></tr>
@@ -2014,12 +2144,16 @@ function calculateFD() {
 
 <th class="top"  scope="col">TOTAL WDL </th> <th > <input    id="tws"   class="top3" name="tws"  ></th>
 <th class="top"  scope="col"> TOTAL WDL AMT</th> <th > <input    id="twa"   class="top3" name="twa"  ></th>
+</tr>
+<tr><th  ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1usN3_5SCkQG9ZT2JLTwkhKZ7MHrEFt4VKr5l6T6mmno/edit?gid=1441275226#gid=1441275226">TRANSSACTION</a></th>
+<th ><button type="button" class="button button4" onclick="Search3();">SHOW REPORT</button></th>
 
-  </tr>
-<tr><th  class="right" ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1usN3_5SCkQG9ZT2JLTwkhKZ7MHrEFt4VKr5l6T6mmno/edit?gid=1441275226#gid=1441275226">TRANSSACTION</a>
-	<th  class="right"><a type="button" class="button button4" onclick="Search3();">SHOW REPORT</a></th>  <th  class="right"><a type="button" class="button button4" onclick="sendwhatsapp();">BC report post</a></th>
-		 <th  class="right"><a type="button" class="button button4" onclick="sendreport();">KO report</a></th>
-		  
+
+
+			
+      <th  ><button type="button" class="button button4" onclick="sendwhatsapp();">BC report post</button></th>
+		  <th  ><a type="button" class="button button4" onclick="sendreport();">BC report post</a></th>
+		  <th  type="hidden"  ></th><th><input type="hidden"  name="sln" id="sln"value="1" readonly ></th>  
 </tr>
  <table>
     <tr>
@@ -2027,36 +2161,26 @@ function calculateFD() {
     </tr>
     <tr>
 	
-      <td ><input  readonly value="KO 32311337 TRANSACTION" class="top" /></td>
+      <td ><input  readonly value="KO 324 TRANSACTION" class="note1"  /></td>
       <td><input type="number" value="0" class="top2" id="par" name="par" oninput="updateChart()"></td>
     </tr>
     <tr>
-      <td ><input  readonly value="SUB KO 323113372 TRANSACTION" class="top"  /></td>
+      <td ><input  readonly value="SUB KO 3246 TRANSACTION" class="note1"  /></td>
       <td><input type="number" value="0" class="top2" id="par1" name="par1" oninput="updateChart()"></td>
     </tr>
     <tr>
-      <td ><input  readonly value="SUBKO 3231133710 TRANSACTION" class="top"  /></td>
+      <td ><input  readonly value="SUBKO 32410 TRANSACTION" class="note1"  /></td>
       <td><input type="number" value="0" class="top2" id="par2" name="par2" oninput="updateChart()"></td>
     </tr>
     <!-- আপনার নতুন যোগ করা TOTAL TRAN রো -->
     <tr>
-      <td ><input  readonly value="TOTAL TRAN " class="top"  /></td>
+      <td ><input  readonly value="TOTAL TRAN " class="note1"  /></td>
       <td><input type="number" value="0" class="top2" id="ttran" name="ttran" readonly></td>
     </tr>
   </table>
-
-  <!-- গোল বৃত্ত (Pie Chart) -->
-  
-</tr>
-
-<tr></th>
-</tr>
-<tr><th scope="col" type="hidden"  ></th><th><input type="hidden"  name="sln" id="sln"value="1" readonly ></th>  
-			</tr>
-      
 </table>
     </div>
-	  <div class="pie-chart" onclick="updateChart();" id="pieChart"></div>
+           <div class="pie-chart" onclick="updateChart();" id="pieChart"></div>
 
   <!-- পার্সেন্টেজ দেখানোর জায়গা -->
   <div class="legend">
@@ -2072,8 +2196,7 @@ function calculateFD() {
       <div class="color-box" style="background: #28a745;"></div>
       <span style="background: #28a745;" id="txt3">SUBKO 32410 Parsentage: 0%</span>
     </div>
-  </div>	
-                  
+  </div>       
         </form>
 	 </body>
 <script>
