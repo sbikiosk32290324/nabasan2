@@ -1142,7 +1142,7 @@ function Search(pNo="")
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbyqDEosW6Exk6esFoVn9gfQ2zFFIiOoxZ-9ZdeCh5vxUrgNiKHTwqEu35Zo9rP4HzQL/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbw2nr6R3r22BNPVFwM5N37-0u9q4FAlwKgY-lfLqRr7t8L8txaml3IeCVo8ynA4Zyol/exec?page=search&no="+no,
         function (data) {
 
          
@@ -1176,7 +1176,7 @@ function Search(pNo="")
 				document.getElementsByName("date")[0].value = dt;
 									document.getElementsByName("ob")[0].value = value[2];
 									
-									
+									document.getElementsByName("cb")[0].value = value[3];
 									document.getElementsByName("mb")[0].value = value[4];
 									
 									document.getElementsByName("n500")[0].value = value[5];
@@ -1213,14 +1213,14 @@ function Search(pNo="")
 									document.getElementsByName("amtr20")[0].value = value[36];
 									document.getElementsByName("rn10")[0].value = value[37];
 									document.getElementsByName("amtr10")[0].value = value[38];
-									
-									
+									document.getElementsByName("ap")[0].value = value[39];
+									document.getElementsByName("sp")[0].value = value[40];
 									document.getElementsByName("lb")[0].value = value[41];
 									document.getElementsByName("pc")[0].value = value[42];
 									document.getElementsByName("mp")[0].value = value[43];
 									document.getElementsByName("mpa")[0].value = value[44];
 									document.getElementsByName("oe")[0].value = value[45];
-                							document.getElementsByName("tds")[0].value = value[46];
+                					document.getElementsByName("tds")[0].value = value[46];
 									document.getElementsByName("tda")[0].value = value[47];
 									document.getElementsByName("tws")[0].value = value[48];
 									document.getElementsByName("twa")[0].value = value[49];
@@ -1228,14 +1228,15 @@ function Search(pNo="")
 									document.getElementsByName("csb")[0].value = value[51];
 									document.getElementsByName("acc")[0].value = value[52];
 									document.getElementsByName("jjby")[0].value = value[53];
-		      							document.getElementsByName("sby")[0].value = value[54];
+		      							
+									document.getElementsByName("sby")[0].value = value[54];
 									document.getElementsByName("apy")[0].value = value[55];
 									document.getElementsByName("rdo")[0].value = value[56];
 									document.getElementsByName("stdr")[0].value = value[57];
 									document.getElementsByName("rdd")[0].value = value[58];
 									document.getElementsByName("loan")[0].value = value[59];
 									document.getElementsByName("yono")[0].value = value[61];
-									document.getElementsByName("aof")[0].value = value[45];
+									
 									document.getElementsByName("atmd")[0].value = value[60];
 									document.getElementsByName("atmw")[0].value = value[62];
 									document.getElementsByName("aepsd")[0].value = value[63];
@@ -1246,6 +1247,18 @@ function Search(pNo="")
 									document.getElementsByName("ttran")[0].value = value[68];
 		      							document.getElementsByName("bcw")[0].value = value[69];
 		      							document.getElementsByName("bcd")[0].value = value[70];
+										
+document.getElementsByName("par")[0].value = value[89];
+document.getElementsByName("par1")[0].value = value[90];
+document.getElementsByName("par2")[0].value = value[91];
+document.getElementsByName("pfif")[0].value = value[92];
+document.getElementsByName("ssy")[0].value = value[93];
+document.getElementsByName("ppf")[0].value = value[94];
+document.getElementsByName("kyc")[0].value = value[95];
+document.getElementsByName("pfif")[0].value = value[96];
+document.getElementsByName("tran11")[0].value = value[97];
+document.getElementsByName("rdrmt")[0].value = value[98];
+document.getElementsByName("ccb")[0].value = value[99];
                 
               }
               
@@ -2200,33 +2213,49 @@ function logout() {
         </form>
 	 </body>
 <script>
-	function myFunction() {
+ const SAVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwg-OhaSEHuHsXDwApKOLSnuTX1Z0DeAb0hYr34u3Wzdm_u4DEmEW9ZdkPH-Hw8FSKh/exec";
 
-  let text = "ভালো করে দেখে তবে সংরক্ষণ করবে\nYou will save it if you look carefully..";
-  if (confirm(text) == true) {
-    text = "সংরক্ষণ করা হয়েছে \nSaved";
-	
-  
-        document.getElementById('form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const formData = new FormData(this);
-            fetch('https://script.google.com/macros/s/AKfycbynV-veOHw8bS2Uc9HL6I3mA9aM_6h-yTWwnGgtp4gw7_GU2l9oE_cY4OsVFnv8Oeu5/exec', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.text())
-            .then(data => {
-                alert(data);
-                this.reset();
-            })
-            .catch(error => console.error('Error:', error));
-        });
-		 }
-		else {
-    text = "বাতিল  করা হয়েছে \nCancelled";
+  async function myFunction() {
+    const form = document.getElementById("form");
+
+    // আপনার mismatch validation বজায় রাখা হয়েছে।
+    if (!validateForm()) return;
+
+    if (SAVE_WEB_APP_URL.includes("PASTE_CORRECT")) {
+      alert("প্রথমে SAVE_WEB_APP_URL-এ সঠিক Apps Script Web App URL বসান।");
+      return;
+    }
+
+    if (!confirm("ভালো করে দেখে তবে সংরক্ষণ করবেন?\nAre you sure you want to save?")) {
+      document.getElementById("demo").textContent = "সংরক্ষণ বাতিল করা হয়েছে।";
+      return;
+    }
+
+    const saveButton = form.querySelector('button[onclick="myFunction()"]');
+    if (saveButton) saveButton.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(SAVE_WEB_APP_URL, {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.text();
+      document.getElementById("demo").textContent = result || "সার্ভার থেকে কোনো উত্তর পাওয়া যায়নি।";
+      alert(result || "সার্ভার থেকে কোনো উত্তর পাওয়া যায়নি।");
+
+      // সফলতার বার্তা না এলে ফর্ম খালি করা হবে না।
+      if (/data submitted|success|saved/i.test(result)) {
+        form.reset();
+      }
+    } catch (error) {
+      console.error("Save error:", error);
+      alert("ডাটা পাঠানো যায়নি। ইন্টারনেট ও Apps Script URL পরীক্ষা করুন।\n" + error.message);
+    } finally {
+      if (saveButton) saveButton.disabled = false;
+    }
   }
-  document.getElementById("demo").innerHTML = text;
-}
        
     </script>
    
