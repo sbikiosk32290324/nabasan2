@@ -1788,13 +1788,13 @@ function updateChart() {
     document.getElementById("txt2").innerText = `SUB KO 3246: ${p2.toFixed(1)}%`;
     document.getElementById("txt3").innerText = `SUBKO 32410: ${p3.toFixed(1)}%`;
   }
- //if (sessionStorage.getItem("loggedIn") !== "true") {
-  //    window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-   // }
- //function logout() {
- // sessionStorage.removeItem("loggedIn");
- // window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-//}
+ if (sessionStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+ }
+function logout() {
+  sessionStorage.removeItem("loggedIn");
+ window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
  
 
   
