@@ -1803,6 +1803,7 @@ function calculateFD() {
         }
     });
 }
+		
 function updateChart() {
     // ১. ৩টি ইনপুট থেকে মান নেওয়া
     let v1 = parseFloat(document.getElementById("par").value) || 0;
@@ -1818,8 +1819,8 @@ function updateChart() {
     if (total === 0) {
       document.getElementById("pieChart").style.background = "conic-gradient(#ddd 0% 100%)";
       document.getElementById("txt1").innerText = "KO TRANSACTION: 0%";
-      document.getElementById("txt2").innerText = "SUB KO 3246: 0%";
-      document.getElementById("txt3").innerText = "SUBKO 32410: 0%";
+      document.getElementById("txt2").innerText = "SUB KO 13372: 0%";
+      document.getElementById("txt3").innerText = "SUBKO 133710: 0%";
       return;
     }
 
@@ -1840,16 +1841,16 @@ function updateChart() {
 
     // ৫. নিচের লেখা আপডেট করা
     document.getElementById("txt1").innerText = `KO TRANSACTION: ${p1.toFixed(1)}%`;
-    document.getElementById("txt2").innerText = `SUB KO 3246: ${p2.toFixed(1)}%`;
-    document.getElementById("txt3").innerText = `SUBKO 32410: ${p3.toFixed(1)}%`;
+    document.getElementById("txt2").innerText = `SUB KO 13372: ${p2.toFixed(1)}%`;
+    document.getElementById("txt3").innerText = `SUBKO 133710: ${p3.toFixed(1)}%`;
   }
- //if (sessionStorage.getItem("loggedIn") !== "true") {
-  //  window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-// }
-//function logout() {
- // sessionStorage.removeItem("loggedIn");
- //window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
-//}
+ if (sessionStorage.getItem("loggedIn") !== "true") {
+ window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
+function logout() {
+ sessionStorage.removeItem("loggedIn");
+window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
  
 
   
