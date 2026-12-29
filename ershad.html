@@ -67,7 +67,7 @@
  }
  body {
 
-	 background-image: url("IMG20251220105123_01.jpg");
+	 background-image: url("IMG20251221104414.jpg");
 	background-size: 109%;
 	  width: 80%;
 	height: 92%;
@@ -91,7 +91,7 @@ position: fixed;
  .center
  {
   
-  background:rgba(23, 4, 0, 0.50);
+  background:#011d10;
   position: fixed;
    top: 20%;
    right: 0%;
@@ -113,7 +113,7 @@ position: fixed;
     visibility: hidden;
     position: fixed;
     top: 60%;
-    left: 50%;
+    left: 45%;
     transform: translate(-50%, -50%);
     
     border: 1px solid #77bb77;
@@ -200,11 +200,7 @@ width:1000px;
     height:50px;
    }  
 
-  .micmatch
-  {
-    background-color: color(srgb red green blue);
-    color: color(srgb red green blue);
-  }
+  
 	
 
 
@@ -267,6 +263,15 @@ width:1000px;
 	font-size: 12px;
 	
 	}
+	.note1 {
+	background-color:#82181A;
+	text-align:left;
+	color:#FFFFFF;
+	
+	padding: 2px 5px;
+	font-size: 12px;
+	
+	}
 .total 
 {
 	background-color:#1603e9;
@@ -280,11 +285,22 @@ width:1000px;
 
 .top
 {
-	background-color:ff5733;
+	background-color:#011d10;
+	text-align:center;
+	color: #50fa67;
+	font-size: 12px;
+	text-align:left;
+	border:none;
+	}
+  .tops{
+  background-color:ff5733;
 	text-align:center;
 	color: #faa250;
 	font-size: 12px;
 	text-align:left;
+  position: fixed;
+    top: 10%;
+    left: 70%;
 	}
 	.top1
 {
@@ -355,10 +371,168 @@ input {
 	
 }
 
+button {
+    position: relative;
+    display: inline-block;
+    color: rgba(255, 255, 255, .4);
+    font-size: 1.5em;
+    letter-spacing: .1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: #262c37;
+    padding: 2px 10px;
+    transition: .5s;
+    transition-delay: .8s;
+}
 
+button:hover {
+    color: var(--clr);
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 5px var(--clr);
+    transition-delay: 1ms;
+}
+
+button span {
+    position: absolute;
+    display: block;
+    background: var(--clr);
+    box-shadow: 0 0 5px var(--clr);
+}
+
+button span:nth-child(1) {
+    left: 0;
+    top: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+button:hover span:nth-child(1) {
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+button span:nth-child(2) {
+    right: 0;
+    top: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+button:hover span:nth-child(2) {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+button span:nth-child(3) {
+    right: 0;
+    top: 0;
+    width: 1.5px;
+    height: 100%;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform .5s;
+    transition-delay: .4s;
+}
+
+button:hover span:nth-child(3) {
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+button span:nth-child(4) {
+    left: 0;
+    top: 0;
+    width: 1.5px;
+    height: 100%;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform .5s;
+    transition-delay: .4s;
+}
+
+button:hover span:nth-child(4) {
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+button span:nth-child(5) {
+    left: 0;
+    bottom: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+    transition-delay: .8s;
+}
+
+button:hover span:nth-child(5) {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+button span:nth-child(6) {
+    right: 0;
+    bottom: 0;
+    width: 50.5%;
+    height: 1.5px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .5s;
+    transition-delay: .8s;
+}
+
+button:hover span:nth-child(6) {
+    transform: scaleX(1);
+    transform-origin: right;
+}
+
+ 
+ 
+
+  /* গোল চার্টের ডিজাইন */
+  .pie-chart {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(#ddd 0% 100%);
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+	position: fixed;
+   top: 0%;
+   right: 80%;
+  }
+
+  /* নিচের পার্সেন্টেজ লেখার ডিজাইন */
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+	position: fixed;
+   top: 0%;
+   right: 70%;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  .color-box {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border-radius: 3px;
+  }
 
 
 	</style>
+
 
 <!-- For Invoice  -->
     <script>
@@ -864,7 +1038,7 @@ function Search3(pNo="")
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbxIoDvGGm4vEmrdbh03JQCxKW5bgRf-f011LYLlRYFa8xwrXE-a_ZsjRaoP4ETjoUfW6w/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbxFcs0UeU2AunZvST-huomNVegiCMBojXB_DR-FhN9-_Q4vD9ynDB1tH0_wjtbj0zCrdw/exec?page=search&no="+no,
         function (data) {
 
          
@@ -926,6 +1100,9 @@ document.getElementsByName("par2")[0].value = value[29];
 document.getElementsByName("tran11")[0].value = value[30];
 document.getElementsByName("rdrmt")[0].value = value[31];
 document.getElementsByName("ppf")[0].value = value[32];
+document.getElementsByName("pfif")[0].value = value[34];
+document.getElementsByName("kyc")[0].value = value[36];
+
 					
                 
               }
@@ -933,7 +1110,7 @@ document.getElementsByName("ppf")[0].value = value[32];
 
               i = i + 1;
             });
-
+updateChart()
           scb()
 
           }
@@ -1105,7 +1282,47 @@ function calculateFD() {
         }
     });
 }
+ function updateChart() {
+    // ১. ৩টি ইনপুট থেকে মান নেওয়া
+    let v1 = parseFloat(document.getElementById("par").value) || 0;
+    let v2 = parseFloat(document.getElementById("par1").value) || 0;
+    let v3 = parseFloat(document.getElementById("par2").value) || 0;
 
+    // ২. মোট যোগফল বের করে TOTAL TRAN (ttran) এবং total23-এ বসানো
+    let total = v1 + v2 + v3;
+    document.getElementById("ttran").value = total;
+    document.getElementById("total23").value = total;
+
+    // সব ০ থাকলে চার্ট ধূসর দেখাবে
+    if (total === 0) {
+      document.getElementById("pieChart").style.background = "conic-gradient(#ddd 0% 100%)";
+      document.getElementById("txt1").innerText = "KO TRANSACTION: 0%";
+      document.getElementById("txt2").innerText = "SUB KO 13372: 0%";
+      document.getElementById("txt3").innerText = "SUBKO 133710: 0%";
+      return;
+    }
+
+    // ৩. TOTAL TRAN এর সাথে পার্সেন্টেজ হিসাব করা
+    let p1 = (v1 / total) * 100;
+    let p2 = (v2 / total) * 100;
+    let p3 = (v3 / total) * 100;
+
+    // ৪. গোল বৃত্তে রঙ বসানো
+    let end1 = p1;
+    let end2 = p1 + p2;
+
+    document.getElementById("pieChart").style.background = `conic-gradient(
+      #ff5733 0% ${end1}%,
+      #3380ff ${end1}% ${end2}%,
+      #28a745 ${end2}% 100%
+    )`;
+
+    // ৫. নিচের লেখা আপডেট করা
+    document.getElementById("txt1").innerText = `KO TRANSACTION: ${p1.toFixed(1)}%`;
+    document.getElementById("txt2").innerText = `SUB KO 13372: ${p2.toFixed(1)}%`;
+    document.getElementById("txt3").innerText = `SUBKO 133710: ${p3.toFixed(1)}%`;
+  }
+  
   
 
     </script>
@@ -1380,8 +1597,15 @@ function calculateFD() {
 
               
 
-<th scope="col" class="top" >SEARCH Date <input type="date"  class="btn1" placeholder="search data" novalidate id="dt"  name="date"   required >
-  <button  type="button" class="button button5" onclick="Search1();"><i class="bi bi-search"></i></button></th></tr> 
+<th scope="col" class="tops" >SEARCH Date <input type="date"  class="top" placeholder="search data" novalidate id="dt"  name="date"   required >
+  <button  type="button" class="button button5" onclick="Search1();"style="--clr:#fbff00;">
+    <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <i class="bi bi-search"></i></button></th> </tr>
                                  </table>
                                  
    <div class="header-right">
@@ -1398,8 +1622,8 @@ function calculateFD() {
 	    <div class="center">
       <table  >
 	  <tr>
-	  <th ><input   class="top" readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0" class="top2"  id="bcw" name="bcw" >	</th>
-	  <th><input  class="top" readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="top2"  id="bcd" name="bcd"  >	</th></tr>
+	  <th ><input   class="top" readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0" class="top3"  id="bcw" name="bcw" >	</th>
+	  <th><input  class="top" readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="top3"  id="bcd" name="bcd"  >	</th></tr>
 	  
 	  <tr>
                                   
@@ -1495,6 +1719,23 @@ function calculateFD() {
       
 </table>
     </div>
+	<div class="pie-chart" onclick="updateChart();" id="pieChart"></div>
+
+  <!-- পার্সেন্টেজ দেখানোর জায়গা -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="color-box" style="background: #ff5733;"></div>
+      <span style="background: #ff5733;" id="txt1">KO 324 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #3380ff;"></div>
+      <span style="background: #3380ff;" id="txt2">SUB KO 3246 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #28a745;"></div>
+      <span style="background: #28a745;" id="txt3">SUBKO 32410 Parsentage: 0%</span>
+    </div>
+  </div>	
                   
         </form>
 	 </body>
