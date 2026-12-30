@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Login</title>
-   <style>
-    /* Reset */
+  <title>SBI KIOSK SARISHA - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
     * {
       margin: 0;
       padding: 0;
@@ -12,271 +14,227 @@
     }
 
     body {
+      min-height: 100vh;
       background-image: url("IMG20251220122131.jpg");
-	background-size:109%;
-	  width: 80%;
-	height: 90%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-   .image{
- border-radius: 80%;
-position: fixed;
-  width: 4%;
-  height: 7%;
-   left:88%;
-  }
+    .login-box {
+      width: 350px;
+      max-width: 90%;
+      padding: 30px;
+      border: 2px solid #0ef;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.90);
+      box-shadow: 0 0 20px #0ef;
+    }
 
-    .login-box  {
-    position: fixed;
-    display: inline-block;
-    font-size: 1.5em;
-    letter-spacing: .1em;
-    color: #0ef;
-    text-decoration: none;
-    text-transform: uppercase;
-    border: 2px solid #0ef;
-    padding: 30px;
-    width: 350px;
-    top:20%;
-  
-   left:40%;
-    z-index: 1;
-    overflow: hidden;
-    transition: color 1s, box-shadow 1s;
-}
-
-.login-box ::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50px;
-    width: 0;
-    height: 100%;
-    background: #0ef;
-    transform: skewX(35deg);
-    z-index: -1;
-    transition: 1s;
-}
-.login-box :hover:before {
-    width: 100%;
-}
-
-    .login-box h2 {
+    h2 {
       text-align: center;
-      margin-bottom: 20px;
-      color: #333;
+      margin-bottom: 25px;
+      color: #222;
+      font-size: 22px;
     }
 
     .input-box {
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     .input-box label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 7px;
       font-size: 14px;
-      color: #555;
+      color: #333;
     }
 
     .input-box input {
       width: 100%;
-      padding: 10px;
+      padding: 12px;
       border-radius: 6px;
-      border: 1px solid #ccc;
+      border: 1px solid #aaa;
       outline: none;
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .input-box input:focus {
       border-color: #667eea;
+      box-shadow: 0 0 5px #667eea;
     }
 
-     button {
-    position: relative;
-    display: inline-block;
-    color: rgba(255, 255, 255, .4);
-    font-size: 1.5em;
-    letter-spacing: .1em;
-    text-decoration: none;
-    text-transform: uppercase;
-    background: #262c37;
-    padding: 2px 10px;
-    transition: .5s;
-    transition-delay: .8s;
-}
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #262c37;
+      color: #fbff00;
+      border: 2px solid #0ef;
+      border-radius: 5px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: .3s;
+    }
 
-button:hover {
-    color: var(--clr);
-    letter-spacing: 0.25em;
-    text-shadow: 0 0 5px var(--clr);
-    transition-delay: 1ms;
-}
+    button:hover {
+      background: #087e91;
+      letter-spacing: 2px;
+    }
 
-button span {
-    position: absolute;
-    display: block;
-    background: var(--clr);
-    box-shadow: 0 0 5px var(--clr);
-}
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
 
-button span:nth-child(1) {
-    left: 0;
-    top: 0;
-    width: 50.5%;
-    height: 1.5px;
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform .5s;
-}
-
-button:hover span:nth-child(1) {
-    transform: scaleX(1);
-    transform-origin: right;
-}
-
-button span:nth-child(2) {
-    right: 0;
-    top: 0;
-    width: 50.5%;
-    height: 1.5px;
-    transform-origin: right;
-    transform: scaleX(0);
-    transition: transform .5s;
-}
-
-button:hover span:nth-child(2) {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-button span:nth-child(3) {
-    right: 0;
-    top: 0;
-    width: 1.5px;
-    height: 100%;
-    transform-origin: bottom;
-    transform: scaleY(0);
-    transition: transform .5s;
-    transition-delay: .4s;
-}
-
-button:hover span:nth-child(3) {
-    transform: scaleY(1);
-    transform-origin: top;
-}
-
-button span:nth-child(4) {
-    left: 0;
-    top: 0;
-    width: 1.5px;
-    height: 100%;
-    transform-origin: bottom;
-    transform: scaleY(0);
-    transition: transform .5s;
-    transition-delay: .4s;
-}
-
-button:hover span:nth-child(4) {
-    transform: scaleY(1);
-    transform-origin: top;
-}
-
-button span:nth-child(5) {
-    left: 0;
-    bottom: 0;
-    width: 50.5%;
-    height: 1.5px;
-    transform-origin: right;
-    transform: scaleX(0);
-    transition: transform .5s;
-    transition-delay: .8s;
-}
-
-button:hover span:nth-child(5) {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-button span:nth-child(6) {
-    right: 0;
-    bottom: 0;
-    width: 50.5%;
-    height: 1.5px;
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform .5s;
-    transition-delay: .8s;
-}
-
-button:hover span:nth-child(6) {
-    transform: scaleX(1);
-    transform-origin: right;
-}
-
-    .links {
+    #msg {
+      color: red;
       text-align: center;
       margin-top: 15px;
-      font-size: 13px;
-    }
-
-    .links a {
-      color: #667eea;
-      text-decoration: none;
-    }
-
-    .links a:hover {
-      text-decoration: underline;
+      font-size: 14px;
     }
   </style>
 </head>
+
 <body>
+
 <div class="login-box">
-<h2>SBI KIOSK SARISHA</h2>
-<div class="input-box">
-        <label>Username</label>
-<input type="text" id="user" placeholder="Enter ID"><br><br>
-</div>
-<div class="input-box">
-<label>Password</label>
-<input type="password" id="pass" placeholder="Enter Password"><br><br>
-</div>
-<button onclick="login()" style="--clr:#fbff00;">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        Login </button>
 
+  <h2>SBI KIOSK SARISHA</h2>
 
-<p id="msg" style="color:red;"></p>
+  <form id="loginForm">
+
+    <div class="input-box">
+      <label>Username</label>
+      <input
+        type="text"
+        id="user"
+        placeholder="Enter ID"
+        required
+        autocomplete="username">
+    </div>
+
+    <div class="input-box">
+      <label>Password</label>
+      <input
+        type="password"
+        id="pass"
+        placeholder="Enter Password"
+        required
+        autocomplete="current-password">
+    </div>
+
+    <button type="submit" id="loginBtn">
+      LOGIN
+    </button>
+
+    <p id="msg"></p>
+
+  </form>
+
+</div>
 
 <script>
- const users = [
-      { id: "32311337", pass: "aaa@1111" },
-      { id: "323113372", pass: "dipika@11" },
-      { id: "87654321", pass: "ccc@3333" }
-    ];
 
-    function login() {
-      const user = document.getElementById("user").value;
-      const pass = document.getElementById("pass").value;
-      const msg = document.getElementById("msg");
+// =====================================
+// GOOGLE APPS SCRIPT API URL
+// =====================================
 
-      const isValidUser = users.some(
-        u => u.id === user && u.pass === pass
-      );
+const API_URL = "https://script.google.com/macros/s/AKfycbyGxkLj_FLcN8tRjf6TCPJaRPC98RJaUZsezzIwd70ZallOlrpDP4mjo6AbYkwLcAVWPw/exec";
 
-      if (isValidUser) {
-        sessionStorage.setItem("loggedIn", "true");
-        sessionStorage.setItem("userId", user);
-        window.location.href = "https://sbikiosk32290324.github.io/nabasan2/log2.html";
-      } else {
-        msg.innerText = "Wrong ID or Password";
-      }
+// =====================================
+// LOGIN FUNCTION
+// =====================================
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const user = document.getElementById("user").value.trim();
+  const pass = document.getElementById("pass").value;
+
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("loginBtn");
+
+  msg.style.color = "red";
+
+  if (!user || !pass) {
+    msg.innerText = "Enter ID and Password";
+    return;
+  }
+
+  if (API_URL.includes("PASTE_YOUR")) {
+    msg.innerText = "API URL not configured";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = "PLEASE WAIT...";
+  msg.innerText = "Checking login...";
+
+  try {
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+
+      body: JSON.stringify({
+        action: "login",
+        userId: user,
+        password: pass
+      })
+
+    });
+
+    const result = await response.json();
+
+    if (result.success && result.token) {
+
+      // Save login session
+      sessionStorage.setItem("loggedIn", "true");
+      sessionStorage.setItem("token", result.token);
+      sessionStorage.setItem("userId", user);
+      sessionStorage.setItem("userName", result.name || "");
+      sessionStorage.setItem("role", result.role || "");
+
+      msg.style.color = "green";
+      msg.innerText = "Login Successful!";
+
+      // Open dashboard
+      window.location.href =
+        result.pageUrl ||
+        "https://sbikiosk32290324.github.io/nabasan2/log2.html";
+
+    } else {
+
+      msg.innerText =
+        result.message || "Wrong ID or Password";
+
+      btn.disabled = false;
+      btn.innerText = "LOGIN";
+
     }
+
+  } catch (error) {
+
+    console.error(error);
+
+    msg.innerText =
+      "Server connection failed. Please try again.";
+
+    btn.disabled = false;
+    btn.innerText = "LOGIN";
+
+  }
+
+});
+sessionStorage.setItem("loginAt", Date.now().toString());
 </script>
-</div>
+
 </body>
 </html>
