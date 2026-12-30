@@ -1323,7 +1323,13 @@ function calculateFD() {
     document.getElementById("txt3").innerText = `SUBKO 133710: ${p3.toFixed(1)}%`;
   }
   
-  
+   if (sessionStorage.getItem("loggedIn") !== "true") {
+ window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
+function logout() {
+ sessionStorage.removeItem("loggedIn");
+window.location.href = "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
 
     </script>
 	
