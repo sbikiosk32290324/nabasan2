@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBI KIOSK SARISHA - Admin Panel</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+  margin:0;
+  padding:20px;
+  min-height:100vh;
+  background-image:url("IMG20251220122131.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+h2{
+  color:#123b70;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+h3{
+  color:#123b70;
+  margin-bottom:15px;
+}
+
+.card{
+  background:rgba(255,255,255,0.90);
+  padding:20px;
+  margin:18px 0;
+  border:2px solid #0ef;
+  border-radius:10px;
+  box-shadow:0 0 15px #0ef;
+}
+
+input,select{
+  padding:12px;
+  margin:6px 0;
+  width:100%;
+  max-width:400px;
+  border:1px solid #aaa;
+  border-radius:6px;
+  font-size:15px;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:#087e91;
+  box-shadow:0 0 5px #0ef;
+}
+
+button{
+  padding:11px 16px;
+  margin:5px 3px;
+  border:2px solid #0ef;
+  border-radius:5px;
+  background:#262c37;
+  color:#fbff00;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:#087e91;
+  letter-spacing:1px;
+}
+
+.red{
+  background:#b71c1c;
+  color:white;
+  border-color:#ff7777;
+}
+
+.green{
+  background:#16834a;
+  color:white;
+  border-color:#65e69c;
+}
+
+.tablewrap{
+  width:100%;
+  overflow-x:auto;
+  border-radius:6px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,.95);
+  min-width:650px;
+}
+
+th,td{
+  border:1px solid #ccc;
+  padding:11px;
+  text-align:left;
+  font-size:14px;
+}
+
+th{
+  background:#d8e9f8;
+  color:#123b70;
+}
+
+#panel{
+  display:none;
+}
+
+#loginBox{
+  max-width:450px;
+  margin:80px auto;
+  text-align:center;
+}
+
+#loginBox input{
+  max-width:100%;
+}
+
+#loginMsg,#createMsg{
+  margin-top:12px;
+  color:red;
+  font-size:14px;
+}
+
+small{
+  color:#555;
+}
+
+@media(max-width:600px){
+  body{
+    padding:10px;
+  }
+
+  .card{
+    padding:14px;
+  }
+
+  h2{
+    font-size:21px;
+  }
+
+  button{
+    font-size:13px;
+    padding:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ADMIN LOGIN -->
+
+<div class="card" id="loginBox">
+
+<h2>SBI KIOSK ADMIN LOGIN</h2>
+
+<input id="adminId" placeholder="Admin User ID">
+
+<br>
+
+<input id="adminPass" type="password"
+placeholder="Admin Password">
+
+<br>
+
+<button onclick="adminLogin()">LOGIN</button>
+
+<p id="loginMsg"></p>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div id="panel">
+
+<h2>SBI KIOSK ADMIN PANEL</h2>
+
+<div style="text-align:center">
+
+<button onclick="loadData()">Refresh Data</button>
+
+<button class="red" onclick="logout()">Logout</button>
+
+</div>
+
+
+<!-- CREATE USER -->
+
+<div class="card">
+
+<h3>Create New User</h3>
+
+<input id="newId" placeholder="User ID">
+<br>
+
+<input id="newName" placeholder="User Name">
+<br>
+
+<input id="newPageURL"
+placeholder="User Page URL (e.g.html)">
+<br>
+
+<input id="newPass" type="password"
+placeholder="Password (minimum 8 characters)">
+<br>
+
+<select id="newRole">
+<option value="User">User</option>
+<option value="Admin">Admin</option>
+</select>
+
+<br>
+
+<button onclick="createUser()">Create User</button>
+
+<p id="createMsg"></p>
+
+</div>
+
+
+<!-- ALL USERS -->
+
+<div class="card">
+
+<h3>All User Accounts</h3>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th>User ID</th>
+<th>Name</th>
+<th>Role</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="users"></tbody>
+
+</table>
+
+</div>
+</div>
+
+
+<!-- PASSWORD RESET -->
+
+<div class="card">
+
+<h3>Password Reset Applications</h3>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>User ID</th>
+<th>Reason</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="applications"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwweM0pGvx9aJa1ZQpULq-7j6zDaiqgH1BQtTb0IAAxiJcVePRAcr7k9e9-c-hN-gCDKQ/exec";
+
+let token = "";
+
+async function api(data){
+
+  const response = await fetch(API_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"text/plain;charset=utf-8"
+    },
+    body:JSON.stringify(data)
+  });
+
+  return await response.json();
+}
+
+
+async function adminLogin(){
+
+  const userId=document.getElementById("adminId").value.trim();
+  const password=document.getElementById("adminPass").value;
+
+  try{
+
+    const result=await api({
+      action:"login",
+      userId,
+      password
+    });
+
+    if(!result.success){
+      document.getElementById("loginMsg").innerText=result.message;
+      return;
+    }
+
+    if(result.role!=="Admin"){
+      document.getElementById("loginMsg").innerText="Admin access only";
+      return;
+    }
+
+    token=result.token;
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("panel").style.display="block";
+
+    loadData();
+
+  }catch(e){
+
+    document.getElementById("loginMsg").innerText=
+    "Connection error: "+e.message;
+
+  }
+}
+
+
+async function loadData(){
+
+  try{
+
+    const result=await api({
+      action:"adminData",
+      token
+    });
+
+    if(!result.success){
+      alert(result.message);
+      return;
+    }
+
+    document.getElementById("users").innerHTML=
+    result.users.map(u=>`
+
+      <tr>
+
+      <td>${safe(u.userId)}</td>
+      <td>${safe(u.name)}</td>
+      <td>${safe(u.role)}</td>
+      <td>${safe(u.status)}</td>
+
+      <td>
+
+      <button onclick="changePassword('${safeJs(u.userId)}')">
+      Change Password
+      </button>
+
+      <button class="${u.status==='Active'?'red':'green'}"
+      onclick="changeStatus('${safeJs(u.userId)}','${u.status==='Active'?'Inactive':'Active'}')">
+
+      ${u.status==='Active'?'Disable':'Enable'}
+
+      </button>
+
+      </td>
+
+      </tr>
+
+    `).join("");
+
+
+    document.getElementById("applications").innerHTML=
+    result.applications.map(a=>`
+
+      <tr>
+
+      <td>${safe(a.date)}</td>
+      <td>${safe(a.userId)}</td>
+      <td>${safe(a.reason)}</td>
+      <td>${safe(a.status)}</td>
+
+      <td>
+
+      ${a.status!=="Completed"?
+      `<button onclick="completeRequest(${Number(a.row)})">
+      Mark Completed
+      </button>`:"Done"}
+
+      </td>
+
+      </tr>
+
+    `).join("");
+
+  }catch(e){
+
+    alert("Could not load data: "+e.message);
+
+  }
+}
+
+
+function safe(value){
+
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
+}
+
+
+function safeJs(value){
+
+  return String(value)
+  .replace(/\\/g,"\\\\")
+  .replace(/'/g,"\\'");
+
+}
+
+
+async function changePassword(userId){
+
+  const newPassword=prompt(
+  "Enter new password (minimum 8 characters):"
+  );
+
+  if(newPassword===null)return;
+
+  if(newPassword.length<8){
+    alert("Minimum 8 characters required");
+    return;
+  }
+
+  const result=await api({
+    action:"adminChangePassword",
+    token,
+    userId,
+    newPassword
+  });
+
+  alert(result.message);
+  loadData();
+
+}
+
+
+async function changeStatus(userId,status){
+
+  if(!confirm("Change account status to "+status+"?"))return;
+
+  const result=await api({
+    action:"adminSetStatus",
+    token,
+    userId,
+    status
+  });
+
+  alert(result.message);
+  loadData();
+
+}
+
+
+async function createUser(){
+
+  const userId=document.getElementById("newId").value.trim();
+  const name=document.getElementById("newName").value.trim();
+  const password=document.getElementById("newPass").value;
+  const role=document.getElementById("newRole").value;
+  const pageUrl=document.getElementById("newPageURL").value.trim();
+
+  if(!userId || !name || !password || !pageUrl){
+    alert("সব তথ্য পূরণ করুন");
+    return;
+  }
+
+  if(password.length<8){
+    alert("Password minimum 8 characters হতে হবে");
+    return;
+  }
+
+  const result=await api({
+    action:"adminCreateUser",
+    token,
+    userId,
+    password,
+    name,
+    role,
+    pageUrl
+  });
+
+  document.getElementById("createMsg").innerText=result.message;
+
+  if(result.success){
+
+    document.getElementById("newId").value="";
+    document.getElementById("newName").value="";
+    document.getElementById("newPass").value="";
+    document.getElementById("newPageURL").value="";
+
+    loadData();
+
+  }
+
+}
+
+
+async function completeRequest(row){
+
+  if(!confirm("Mark this application completed?"))return;
+
+  const result=await api({
+    action:"adminCompleteRequest",
+    token,
+    row
+  });
+
+  alert(result.message);
+  loadData();
+
+}
+
+
+function logout(){
+
+  token="";
+
+  document.getElementById("panel").style.display="none";
+
+  document.getElementById("loginBox").style.display="block";
+
+  document.getElementById("adminPass").value="";
+
+}
+
+</script>
+
+</body>
+</html>
