@@ -183,6 +183,10 @@ placeholder="Admin Password">
 <br>
 
 <button onclick="adminLogin()">LOGIN</button>
+  <button type="button" onclick="goBack()" 
+style="background:#087e91;color:white;margin-left:8px;">
+BACK
+</button>
 
 <p id="loginMsg"></p>
 
@@ -555,7 +559,10 @@ async function completeRequest(row){
   loadData();
 
 }
-
+function goBack(){
+  window.location.href =
+  "https://sbikiosk32290324.github.io/nabasan2/SEORAHATI.html";
+}
 
 function logout(){
 
