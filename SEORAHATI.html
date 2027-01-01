@@ -30,38 +30,40 @@
       padding: 30px;
       border: 2px solid #0ef;
       border-radius: 10px;
-      background: rgba(255,255,255,0.90);
+      background: rgba(255,255,255,0.92);
       box-shadow: 0 0 20px #0ef;
     }
 
     h2 {
       text-align: center;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
       color: #222;
       font-size: 22px;
     }
 
     .input-box {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .input-box label {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       font-size: 14px;
       color: #333;
     }
 
-    .input-box input {
+    .input-box input,
+    .input-box textarea {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border-radius: 6px;
       border: 1px solid #aaa;
       outline: none;
-      font-size: 15px;
+      font-size: 14px;
     }
 
-    .input-box input:focus {
+    .input-box input:focus,
+    .input-box textarea:focus {
       border-color: #667eea;
       box-shadow: 0 0 5px #667eea;
     }
@@ -73,14 +75,14 @@
       color: #fbff00;
       border: 2px solid #0ef;
       border-radius: 5px;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       transition: .3s;
     }
 
     button:hover {
       background: #087e91;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
     }
 
     button:disabled {
@@ -88,11 +90,71 @@
       cursor: wait;
     }
 
-    #msg {
+    .btn-secondary {
+      background: #555;
+      color: #fff;
+      border-color: #888;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: #333;
+      letter-spacing: normal;
+    }
+
+    .links {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 6px 10px;
+      color: #0056b3;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    #msg, .modal-msg {
       color: red;
       text-align: center;
-      margin-top: 15px;
+      margin-top: 12px;
       font-size: 14px;
+    }
+
+    /* MODAL STYLES */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      width: 340px;
+      max-width: 92%;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #0ef;
+      box-shadow: 0 0 20px rgba(0, 238, 255, 0.5);
+    }
+
+    .modal-box h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #222;
     }
   </style>
 </head>
@@ -135,109 +197,237 @@
 <p style="margin-top:15px;">
     <a href="https://sbikiosk32290324.github.io/nabasan2/Admin.html" >
       Admin Login
-    </a>
+    </a><a href="#" onclick="openModal('forgotModal'); return false;">Forgot Password?</a>
+    <a href="#" onclick="openModal('changeModal'); return false;">Change Password</a>
   </p>
 </div>
+  <div id="forgotModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>Forgot Password</h3>
+    <form id="forgotForm">
+      <div class="input-box">
+        <label>User ID</label>
+        <input type="text" id="fpUser" placeholder="Enter your User ID" required>
+      </div>
+      <div class="input-box">
+        <label>Reason</label>
+        <textarea id="fpReason" rows="3" placeholder="Enter reason for reset" required></textarea>
+      </div>
+      <button type="submit" id="fpBtn">SUBMIT REQUEST</button>
+      <button type="button" class="btn-secondary" onclick="closeModal('forgotModal')">CANCEL</button>
+      <p id="fpMsg" class="modal-msg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div id="changeModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>Change Password</h3>
+    <form id="changeForm">
+      <div class="input-box">
+        <label>User ID</label>
+        <input type="text" id="cpUser" placeholder="Enter User ID" required>
+      </div>
+      <div class="input-box">
+        <label>Old Password</label>
+        <input type="password" id="cpOld" placeholder="Enter Old Password" required>
+      </div>
+      <div class="input-box">
+        <label>New Password (Min 8 chars)</label>
+        <input type="password" id="cpNew" placeholder="Enter New Password" minlength="8" required>
+      </div>
+      <div class="input-box">
+        <label>Confirm New Password</label>
+        <input type="password" id="cpConfirm" placeholder="Confirm New Password" minlength="8" required>
+      </div>
+      <button type="submit" id="cpBtn">UPDATE PASSWORD</button>
+      <button type="button" class="btn-secondary" onclick="closeModal('changeModal')">CANCEL</button>
+      <p id="cpMsg" class="modal-msg"></p>
+    </form>
+  </div>
+</div>
+
 
 <script>
 
-// =====================================
-// GOOGLE APPS SCRIPT API URL
-// =====================================
+const API_URL = "https://script.google.com/macros/s/AKfycby4sWHXSVLsYyw8XqTLX84aQlca6KNPCtyHDWKcD3AzdOGZo4Ko3MqeRoV9Fp6wQ4VOwg/exec";
 
-const API_URL = "https://script.google.com/macros/s/AKfycbyGxkLj_FLcN8tRjf6TCPJaRPC98RJaUZsezzIwd70ZallOlrpDP4mjo6AbYkwLcAVWPw/exec";
+  let adminMode = false;
 
-// =====================================
-// LOGIN FUNCTION
-// =====================================
-
-document.getElementById("loginForm")
-.addEventListener("submit", async function(e) {
-
-  e.preventDefault();
-
-  const user = document.getElementById("user").value.trim();
-  const pass = document.getElementById("pass").value;
-
-  const msg = document.getElementById("msg");
-  const btn = document.getElementById("loginBtn");
-
-  msg.style.color = "red";
-
-  if (!user || !pass) {
-    msg.innerText = "Enter ID and Password";
-    return;
+  // MODAL HELPERS
+  function openModal(id) {
+    document.getElementById(id).style.display = "flex";
   }
 
-  if (API_URL.includes("PASTE_YOUR")) {
-    msg.innerText = "API URL not configured";
-    return;
+  function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+    document.getElementById("fpMsg").innerText = "";
+    document.getElementById("cpMsg").innerText = "";
   }
 
-  btn.disabled = true;
-  btn.innerText = "PLEASE WAIT...";
-  msg.innerText = "Checking login...";
+  
+  
 
-  try {
+  // MAIN LOGIN FUNCTION
+  document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
 
-    const response = await fetch(API_URL, {
-      method: "POST",
+    const user = document.getElementById("user").value.trim();
+    const pass = document.getElementById("pass").value;
+    const msg = document.getElementById("msg");
+    const btn = document.getElementById("loginBtn");
 
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
+    msg.style.color = "red";
 
-      body: JSON.stringify({
-        action: "login",
-        userId: user,
-        password: pass
-      })
-
-    });
-
-    const result = await response.json();
-
-    if (result.success && result.token) {
-
-      // Save login session
-      sessionStorage.setItem("loggedIn", "true");
-      sessionStorage.setItem("token", result.token);
-      sessionStorage.setItem("userId", user);
-      sessionStorage.setItem("userName", result.name || "");
-      sessionStorage.setItem("role", result.role || "");
-
-      msg.style.color = "green";
-      msg.innerText = "Login Successful!";
-
-      // Open dashboard
-      window.location.href =
-        result.pageUrl ||
-        "https://sbikiosk32290324.github.io/nabasan2/log2.html";
-
-    } else {
-
-      msg.innerText =
-        result.message || "Wrong ID or Password";
-
-      btn.disabled = false;
-      btn.innerText = "LOGIN";
-
+    if (!user || !pass) {
+      msg.innerText = "Enter ID and Password";
+      adminMode = false;
+      return;
     }
 
-  } catch (error) {
+    btn.disabled = true;
+    btn.innerText = "PLEASE WAIT...";
+    msg.innerText = "Checking login...";
 
-    console.error(error);
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "login",
+          userId: user,
+          password: pass
+        })
+      });
 
-    msg.innerText =
-      "Server connection failed. Please try again.";
+      const result = await response.json();
 
-    btn.disabled = false;
-    btn.innerText = "LOGIN";
+      if (result.success && result.token) {
+        if (adminMode && String(result.role).toLowerCase() !== "admin") {
+          msg.innerText = "Admin access denied";
+          btn.disabled = false;
+          btn.innerText = "LOGIN";
+          adminMode = false;
+          return;
+        }
 
-  }
+        // Save login session
+        sessionStorage.setItem("loggedIn", "true");
+        sessionStorage.setItem("token", result.token);
+        sessionStorage.setItem("userId", user);
+        sessionStorage.setItem("userName", result.name || "");
+        sessionStorage.setItem("role", result.role || "");
+        sessionStorage.setItem("loginAt", Date.now().toString());
 
-});
-sessionStorage.setItem("loginAt", Date.now().toString());
+        msg.style.color = "green";
+        msg.innerText = "Login Successful!";
+
+        window.location.href =
+          result.pageUrl ||
+          "https://sbikiosk32290324.github.io/nabasan2/log2.html";
+      } else {
+        msg.innerText = result.message || "Wrong ID or Password";
+        btn.disabled = false;
+        btn.innerText = "LOGIN";
+        adminMode = false;
+      }
+    } catch (error) {
+      console.error(error);
+      msg.innerText = "Server connection failed. Please try again.";
+      btn.disabled = false;
+      btn.innerText = "LOGIN";
+      adminMode = false;
+    }
+  });
+
+  // FORGOT PASSWORD SUBMIT
+  document.getElementById("forgotForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const userId = document.getElementById("fpUser").value.trim();
+    const reason = document.getElementById("fpReason").value.trim();
+    const msg = document.getElementById("fpMsg");
+    const btn = document.getElementById("fpBtn");
+
+    msg.style.color = "blue";
+    msg.innerText = "Submitting request...";
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "resetRequest",
+          userId: userId,
+          reason: reason
+        })
+      });
+
+      const result = await response.json();
+      msg.style.color = result.success ? "green" : "red";
+      msg.innerText = result.message || "Request processed";
+
+      if (result.success) {
+        document.getElementById("forgotForm").reset();
+      }
+    } catch (error) {
+      msg.style.color = "red";
+      msg.innerText = "Server connection failed";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // CHANGE PASSWORD SUBMIT
+  document.getElementById("changeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const userId = document.getElementById("cpUser").value.trim();
+    const oldPassword = document.getElementById("cpOld").value;
+    const newPassword = document.getElementById("cpNew").value;
+    const confirmPassword = document.getElementById("cpConfirm").value;
+    const msg = document.getElementById("cpMsg");
+    const btn = document.getElementById("cpBtn");
+
+    if (newPassword !== confirmPassword) {
+      msg.style.color = "red";
+      msg.innerText = "New Password does not match!";
+      return;
+    }
+
+    msg.style.color = "blue";
+    msg.innerText = "Updating password...";
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "changePassword",
+          userId: userId,
+          oldPassword: oldPassword,
+          newPassword: newPassword
+        })
+      });
+
+      const result = await response.json();
+      msg.style.color = result.success ? "green" : "red";
+      msg.innerText = result.message || "Done";
+
+      if (result.success) {
+        document.getElementById("changeForm").reset();
+      }
+    } catch (error) {
+      msg.style.color = "red";
+      msg.innerText = "Server connection failed";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
 </script>
 
 </body>
