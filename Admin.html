@@ -308,19 +308,23 @@ const API_URL =
 
 let token = "";
 
-async function api(data){
+async function api(url, data) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
 
-  const response = await fetch(API_URL,{
-    method:"POST",
-    headers:{
-      "Content-Type":"text/plain;charset=utf-8"
-    },
-    body:JSON.stringify(data)
-  });
-
-  return await response.json();
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    // This catches "Failed to fetch" (network/CORS errors)
+    console.error('Network request failed:', error);
+  }
 }
-
 
 async function adminLogin(){
 
