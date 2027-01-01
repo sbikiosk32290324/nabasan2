@@ -304,26 +304,22 @@ placeholder="Password (minimum 8 characters)">
 <script>
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbwweM0pGvx9aJa1ZQpULq-7j6zDaiqgH1BQtTb0IAAxiJcVePRAcr7k9e9-c-hN-gCDKQ/exec";
+"https://script.google.com/macros/s/AKfycbyv2MQJEVuA_-kROeISvQd0q-ktGVRLn4gsRb3vXxYXtFpzCspwwkWINyGAAUmh5Ul2Mg/exec";
 
 let token = "";
 
-async function api(url, data) {
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
+async function api(data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data)
+  });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    // This catches "Failed to fetch" (network/CORS errors)
-    console.error('Network request failed:', error);
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
   }
+
+  return await response.json();
 }
 
 async function adminLogin(){
